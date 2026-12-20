@@ -1,0 +1,30 @@
+@let it = item();
+
+<div class="faq-item" [class.faq-item--open]="open()">
+  <button
+    class="faq-item__question"
+    type="button"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="'faq-answer-' + index()"
+    (click)="toggled.emit(index())"
+  >
+    <span class="faq-item__q-text">{{ it.question }}</span>
+    <span class="faq-item__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" focusable="false">
+        <path
+          d="M6 9l6 6 6-6"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </span>
+  </button>
+
+  @if (open()) {
+    <div class="faq-item__answer" [id]="'faq-answer-' + index()">
+      <p>{{ it.answer }}</p>
+    </div>
+  }
+</div>

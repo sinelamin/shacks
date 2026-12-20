@@ -1,0 +1,15 @@
+<section class="faq section" id="faq">
+  <div class="container">
+    <h2 class="section__title">{{ title }}</h2>
+    <div class="faq__list">
+      @for (item of items; track item.question; let i = $index) {
+        <app-faq-item
+          [item]="item"
+          [index]="i"
+          [open]="openIndex() === i"
+          (toggled)="onToggle($event)"
+        />
+      }
+    </div>
+  </div>
+</section>

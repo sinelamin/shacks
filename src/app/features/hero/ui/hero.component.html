@@ -1,0 +1,30 @@
+@let c = content();
+
+<section class="hero" id="top">
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <h1 class="hero__title">{{ c.title }}</h1>
+      <p class="hero__subtitle">{{ c.subtitle }}</p>
+      <a class="hero__cta" [href]="c.ctaHref">
+        <app-button variant="primary">{{ c.ctaLabel }}</app-button>
+      </a>
+    </div>
+
+    <div class="hero__media">
+      <app-photo-placeholder
+        class="hero__photo hero__photo--desktop"
+        aspect="4/3"
+        [src]="c.photoSrc"
+        [alt]="c.photoAlt"
+        [label]="c.photoLabel"
+      />
+      <app-photo-placeholder
+        class="hero__photo hero__photo--mobile"
+        aspect="16/9"
+        [src]="c.photoSrc"
+        [alt]="c.photoAlt"
+        [label]="c.photoLabel"
+      />
+    </div>
+  </div>
+</section>

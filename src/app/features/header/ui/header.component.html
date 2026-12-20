@@ -1,0 +1,73 @@
+<header class="header" [class.header--scrolled]="scrolled()">
+  <div class="container header__inner">
+    <a class="header__logo" href="#top" (click)="close()" aria-label="Паша и Саша — на главную">
+      <span class="header__logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" focusable="false">
+          <path
+            d="M4 15 16 6l12 9"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M7 14v11h18V14"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </span>
+      <span class="header__logo-text">Паша&nbsp;и&nbsp;Саша</span>
+    </a>
+
+    <nav class="header__nav" aria-label="Основная навигация">
+      @for (item of items; track item.href) {
+        <a class="header__nav-link" [href]="item.href">{{ item.label }}</a>
+      }
+    </nav>
+
+    <div class="header__actions">
+      <a class="header__phone" [href]="phoneHref" aria-label="Позвонить">{{ phone }}</a>
+      <a class="header__cta" [href]="vkLink" target="_blank" rel="noopener noreferrer">
+        <app-button variant="primary">Написать во ВКонтакте</app-button>
+      </a>
+      <button
+        class="header__burger"
+        type="button"
+        [attr.aria-expanded]="open()"
+        aria-controls="mobile-menu"
+        aria-label="Меню"
+        (click)="toggle()"
+      >
+        <span class="header__burger-line" [class.header__burger-line--top]="open()"></span>
+        <span class="header__burger-line" [class.header__burger-line--mid]="open()"></span>
+        <span class="header__burger-line" [class.header__burger-line--bot]="open()"></span>
+      </button>
+    </div>
+  </div>
+
+  @if (open()) {
+    <nav id="mobile-menu" class="header__mobile" aria-label="Мобильная навигация">
+      <ul class="header__mobile-list">
+        @for (item of items; track item.href) {
+          <li>
+            <a class="header__mobile-link" [href]="item.href" (click)="close()">
+              {{ item.label }}
+            </a>
+          </li>
+        }
+      </ul>
+      <a
+        class="header__mobile-cta"
+        [href]="vkLink"
+        target="_blank"
+        rel="noopener noreferrer"
+        (click)="close()"
+      >
+        <app-button variant="primary">Написать во ВКонтакте</app-button>
+      </a>
+    </nav>
+  }
+</header>

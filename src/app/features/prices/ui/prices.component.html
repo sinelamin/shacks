@@ -1,0 +1,17 @@
+<section class="prices section" id="prices">
+  <div class="container">
+    <h2 class="section__title">{{ title() }}</h2>
+    <p class="prices__intro">{{ intro() }}</p>
+
+    <ul class="prices__list">
+      @for (item of items(); track item.title) {
+        <li class="prices__row">
+          <span class="prices__name">{{ item.title }}</span>
+          <span class="prices__value">{{ item.price }}</span>
+        </li>
+      }
+    </ul>
+
+    <p class="prices__note small muted">{{ note() }}</p>
+  </div>
+</section>

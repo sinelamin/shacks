@@ -1,0 +1,60 @@
+@if (sent()) {
+  <div class="contact-form__success" role="status">
+    <p class="contact-form__success-text">
+      Спасибо! Паша перезвонит в течение дня
+    </p>
+  </div>
+} @else {
+  <form class="contact-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <h3 class="contact-form__title">Но лучше оставьте свои контакты для связи</h3>
+
+    <div class="contact-form__field">
+      <label class="contact-form__label" for="cf-name">Имя</label>
+      <input
+        id="cf-name"
+        class="contact-form__input"
+        [class.contact-form__input--invalid]="nameInvalid"
+        type="text"
+        formControlName="name"
+        autocomplete="name"
+        placeholder="Как к вам обращаться"
+        [attr.aria-invalid]="nameInvalid"
+        (input)="onNameInput($event)"
+      />
+      @if (nameInvalid) {
+        <span class="contact-form__error">Напишите, пожалуйста, имя</span>
+      }
+    </div>
+
+    <div class="contact-form__field">
+      <label class="contact-form__label" for="cf-phone">Телефон</label>
+      <input
+        id="cf-phone"
+        class="contact-form__input"
+        [class.contact-form__input--invalid]="phoneInvalid"
+        type="tel"
+        formControlName="phone"
+        autocomplete="tel"
+        placeholder="+7 (___) ___-__-__"
+        [attr.aria-invalid]="phoneInvalid"
+        (input)="onPhoneInput($event)"
+      />
+      @if (phoneInvalid) {
+        <span class="contact-form__error">Укажите телефон в формате +7 (___) ___-__-__</span>
+      }
+    </div>
+
+    <div class="contact-form__field">
+      <label class="contact-form__label" for="cf-message">Что нужно</label>
+      <textarea
+        id="cf-message"
+        class="contact-form__input contact-form__textarea"
+        formControlName="message"
+        rows="3"
+        placeholder="Бытовка 6×3, хозблок, отделка бани…"
+      ></textarea>
+    </div>
+
+    <button class="contact-form__submit" type="submit">Отправить</button>
+  </form>
+}

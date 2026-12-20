@@ -1,0 +1,19 @@
+@let c = content();
+
+<section class="about section" id="about">
+  <div class="container about__inner">
+    <div class="about__text">
+      <h2 class="section__title">{{ c.title }}</h2>
+      <p class="about__body">{{ c.text }}</p>
+    </div>
+
+    <div class="about__media">
+      <app-photo-placeholder
+        aspect="4/3"
+        [src]="c.photoSrc"
+        [alt]="c.photoAlt"
+        [label]="c.photoLabel"
+      />
+    </div>
+  </div>
+</section>
