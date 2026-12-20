@@ -13,16 +13,16 @@
 }
 
 .work-card__body {
-  padding: 1rem 1.1rem 1.25rem;
+  padding: 0.85rem 1rem 1rem;
 }
 
 .work-card__title {
-  font-size: 1.15rem;
-  margin-bottom: 0.4rem;
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
 }
 
-.work-card__desc {
-  font-size: 0.95rem;
-  line-height: 1.55;
+.work-card__caption {
+  font-size: var(--fs-small);
+  line-height: 1.45;
   color: var(--color-text-muted);
 }

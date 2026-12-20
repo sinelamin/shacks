@@ -1,0 +1,34 @@
+@let w = work();
+
+<article class="work-slide">
+  <app-photo-placeholder
+    class="work-slide__photo"
+    aspect="4/3"
+    [src]="w.photoSrc"
+    [alt]="w.photoAlt"
+    [label]="w.photoLabel"
+  />
+
+  <div class="work-slide__body">
+    <h3 class="work-slide__title">{{ w.title }}</h3>
+    <p class="work-slide__caption">{{ w.caption }}</p>
+
+    <button
+      type="button"
+      class="work-slide__toggle"
+      [attr.aria-expanded]="descriptionOpen()"
+      [attr.aria-controls]="'work-desc-' + w.id"
+      (click)="toggleDescription.emit()"
+    >
+      {{ descriptionOpen() ? 'Свернуть' : 'Подробнее' }}
+    </button>
+
+    <div
+      class="work-slide__desc"
+      [class.work-slide__desc--open]="descriptionOpen()"
+      [id]="'work-desc-' + w.id"
+    >
+      <p class="work-slide__desc-text">{{ w.description }}</p>
+    </div>
+  </div>
+</article>

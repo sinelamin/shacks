@@ -1,9 +1,55 @@
 <section class="works section" id="works">
   <div class="container">
     <h2 class="section__title">{{ title() }}</h2>
-    <div class="works__grid">
-      @for (work of items(); track work.title) {
-        <app-work-card [work]="work" />
+    <p class="works__subtitle">{{ subtitle() }}</p>
+
+    <div
+      #viewport
+      class="works__slider"
+      tabindex="0"
+      role="region"
+      aria-roledescription="карусель"
+      aria-label="Наши работы"
+      (touchstart)="onTouchStart($event)"
+      (touchend)="onTouchEnd($event)"
+    >
+      <button
+        type="button"
+        class="works__arrow works__arrow--prev"
+        aria-label="Предыдущая работа"
+        (click)="prev()"
+      >
+        <span aria-hidden="true">‹</span>
+      </button>
+
+      <div class="works__viewport">
+        <app-work-slide
+          [work]="currentWork()"
+          [descriptionOpen]="isDescriptionOpen()"
+          (toggleDescription)="toggleDescription()"
+        />
+      </div>
+
+      <button
+        type="button"
+        class="works__arrow works__arrow--next"
+        aria-label="Следующая работа"
+        (click)="next()"
+      >
+        <span aria-hidden="true">›</span>
+      </button>
+    </div>
+
+    <div class="works__dots" role="tablist" aria-label="Выбор работы">
+      @for (work of items(); track work.id; let i = $index) {
+        <button
+          type="button"
+          class="works__dot"
+          [class.works__dot--active]="i === currentIndex()"
+          [attr.aria-label]="'Работа ' + (i + 1) + ': ' + work.title"
+          [attr.aria-current]="i === currentIndex() ? 'true' : null"
+          (click)="goTo(i)"
+        ></button>
       }
     </div>
   </div>
