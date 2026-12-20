@@ -1,0 +1,14 @@
+<section class="process section" id="process">
+  <div class="container">
+    <h2 class="section__title">{{ title() }}</h2>
+    <ol class="process__list">
+      @for (step of steps(); track step.title; let i = $index) {
+        <li class="process__step">
+          <span class="process__num" aria-hidden="true">{{ i + 1 }}</span>
+          <h3 class="process__step-title">{{ step.title }}</h3>
+          <p class="process__step-desc">{{ step.description }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

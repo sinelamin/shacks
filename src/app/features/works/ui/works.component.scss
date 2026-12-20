@@ -1,0 +1,17 @@
+.works__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .works__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .works__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

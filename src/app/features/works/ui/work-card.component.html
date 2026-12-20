@@ -1,0 +1,15 @@
+@let w = work();
+
+<article class="work-card">
+  <app-photo-placeholder
+    class="work-card__photo"
+    aspect="4/3"
+    [src]="w.photoSrc"
+    [alt]="w.photoAlt"
+    [label]="w.photoLabel"
+  />
+  <div class="work-card__body">
+    <h3 class="work-card__title">{{ w.title }}</h3>
+    <p class="work-card__desc">{{ w.description }}</p>
+  </div>
+</article>

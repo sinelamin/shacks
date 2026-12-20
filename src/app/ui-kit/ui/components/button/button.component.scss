@@ -1,0 +1,52 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+:host([data-variant='primary']) {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+:host([data-variant='primary']):hover {
+  background: var(--color-accent-hover);
+}
+
+:host([data-variant='ghost']) {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+:host([data-variant='ghost']):hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+:host(:active) {
+  transform: translateY(1px);
+}
+
+:host(:disabled),
+:host([disabled]) {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}

@@ -1,0 +1,25 @@
+.about__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 1rem + 3vw, 3rem);
+  align-items: center;
+}
+
+.about__body {
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+.about__media {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .about__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about__media {
+    order: -1;
+  }
+}

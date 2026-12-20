@@ -1,0 +1,10 @@
+<section class="works section" id="works">
+  <div class="container">
+    <h2 class="section__title">{{ title() }}</h2>
+    <div class="works__grid">
+      @for (work of items(); track work.title) {
+        <app-work-card [work]="work" />
+      }
+    </div>
+  </div>
+</section>

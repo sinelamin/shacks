@@ -1,0 +1,26 @@
+<section class="contact section" id="contact">
+  <div class="container contact__inner">
+    <div class="contact__info">
+      <p class="contact__region small muted">Работаем по {{ region }}</p>
+      <h2 class="section__title">Написать Паше</h2>
+      <p class="contact__lead">
+        Если есть вопросы, можете написать во ВКонтакте — Паша отвечает в течении дня
+      </p>
+
+      <a class="contact__phone" [href]="phoneHref">{{ phone }}</a>
+
+      <a
+        class="contact__cta"
+        [href]="vkLink"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <app-button variant="primary">Написать во ВКонтакте</app-button>
+      </a>
+    </div>
+
+    <div class="contact__form">
+      <app-contact-form />
+    </div>
+  </div>
+</section>

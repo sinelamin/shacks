@@ -1,0 +1,43 @@
+.prices__intro {
+  max-width: 60ch;
+  margin-bottom: 1.5rem;
+  color: var(--color-text-muted);
+}
+
+.prices__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  max-width: 720px;
+}
+
+.prices__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.prices__name {
+  font-weight: 600;
+}
+
+.prices__value {
+  color: var(--color-accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.prices__note {
+  margin-top: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .prices__list {
+    max-width: 760px;
+  }
+}

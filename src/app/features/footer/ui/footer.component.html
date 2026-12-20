@@ -1,0 +1,14 @@
+<footer class="footer">
+  <div class="container footer__inner">
+    <p class="footer__text small muted">{{ text }}</p>
+
+    <div class="footer__right">
+      <nav class="footer__nav" aria-label="Навигация в подвале">
+        @for (item of items; track item.href) {
+          <a class="footer__nav-link small" [href]="item.href">{{ item.label }}</a>
+        }
+      </nav>
+      <a class="footer__phone small muted" [href]="phoneHref">{{ phone }}</a>
+    </div>
+  </div>
+</footer>
