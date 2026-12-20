@@ -56,10 +56,106 @@ export class ContactFormComponent {
 
   onPhoneInput(event: Event): void {
     const input = event.target as HTMLInputElement;
-    const digits = input.value.replace(/\D/g, '');
+    const value = input.value;
+    const caret = input.selectionStart ?? value.length;
+
+    const digits = value.replace(/\D/g, '');
     const formatted = this.formatPhone(digits);
+    const caretDigitCount = this.getCaretDigitCount(value, caret);
+
     input.value = formatted;
     this.form.controls.phone.setValue(formatted);
+    this.setPhoneCaret(input, formatted, caretDigitCount);
+  }
+
+  private getCaretDigitCount(value: string, caret: number): number {
+    const digits = value.replace(/\D/g, '');
+    const digitsBeforeCaret = value.slice(0, caret).replace(/\D/g, '').length;
+
+    // Если код страны ещё не входит в текущее значение (например, ввод
+    // первого символа после очистки поля), маска допишет ведущую «7».
+    // Она не должна сдвигать курсор — добавляем её к счётчику.
+    const hasCountryCode = digits.startsWith('7') || digits.startsWith('8');
+    return hasCountryCode ? digitsBeforeCaret : digitsBeforeCaret + 1;
+  }
+
+  onPhoneKeydown(event: KeyboardEvent): void {
+    const input = event.target as HTMLInputElement;
+    const value = input.value;
+    const caret = input.selectionStart ?? value.length;
+    const selectionEnd = input.selectionEnd ?? caret;
+
+    // При выделении текста удаление обрабатывает браузер,
+    // а маска применится в onPhoneInput.
+    if (caret !== selectionEnd) {
+      return;
+    }
+
+    if (event.key === 'Backspace') {
+      const prevChar = value[caret - 1];
+      if (prevChar !== undefined && !/\d/.test(prevChar)) {
+        event.preventDefault();
+        const digitPos = this.findDigitBackward(value, caret - 1);
+        if (digitPos >= 0) {
+          this.deletePhoneDigit(input, digitPos);
+        }
+      }
+    } else if (event.key === 'Delete') {
+      const nextChar = value[caret];
+      if (nextChar !== undefined && !/\d/.test(nextChar)) {
+        event.preventDefault();
+        const digitPos = this.findDigitForward(value, caret);
+        if (digitPos >= 0) {
+          this.deletePhoneDigit(input, digitPos);
+        }
+      }
+    }
+  }
+
+  private findDigitBackward(value: string, from: number): number {
+    for (let i = from; i >= 0; i--) {
+      if (/\d/.test(value[i])) {
+        return i;
+      }
+    }
+    return -1;
+  }
+
+  private findDigitForward(value: string, from: number): number {
+    for (let i = from; i < value.length; i++) {
+      if (/\d/.test(value[i])) {
+        return i;
+      }
+    }
+    return -1;
+  }
+
+  private deletePhoneDigit(input: HTMLInputElement, digitPos: number): void {
+    const value = input.value;
+    const newValue = value.slice(0, digitPos) + value.slice(digitPos + 1);
+    const digits = newValue.replace(/\D/g, '');
+    const formatted = this.formatPhone(digits);
+    const digitsBeforeCaret = value.slice(0, digitPos).replace(/\D/g, '').length;
+
+    input.value = formatted;
+    this.form.controls.phone.setValue(formatted);
+    this.setPhoneCaret(input, formatted, digitsBeforeCaret);
+  }
+
+  private setPhoneCaret(
+    input: HTMLInputElement,
+    value: string,
+    digitsBeforeCaret: number,
+  ): void {
+    let pos = 0;
+    let seen = 0;
+    while (pos < value.length && seen < digitsBeforeCaret) {
+      if (/\d/.test(value[pos])) {
+        seen++;
+      }
+      pos++;
+    }
+    input.setSelectionRange(pos, pos);
   }
 
   private formatPhone(digits: string): string {
