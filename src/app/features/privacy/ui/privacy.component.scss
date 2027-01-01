@@ -1,0 +1,55 @@
+.privacy__inner {
+  max-width: 760px;
+}
+
+.privacy__back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--color-text-muted);
+  transition: color 0.2s var(--ease);
+}
+
+.privacy__back:hover {
+  color: var(--color-accent);
+}
+
+.privacy__title {
+  font-size: var(--fs-h2);
+  margin-bottom: 1.5rem;
+}
+
+.privacy__section {
+  margin-bottom: 1.75rem;
+}
+
+.privacy__section-title {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.privacy__text + .privacy__text {
+  margin-top: 0.5rem;
+}
+
+.privacy__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.privacy__list-item {
+  padding-left: 0.25rem;
+}
+
+.privacy__list + .privacy__text {
+  margin-top: 0.75rem;
+}
+
+.privacy__meta {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
