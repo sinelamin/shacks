@@ -9,13 +9,15 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { ContactService } from '../core/contact.service';
+import { FOOTER_PRIVACY_HREF } from '../../footer/data/footer';
 
 @Component({
   selector: 'app-contact-form',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './contact-form.component.html',
   styleUrl: './contact-form.component.scss',
 })
@@ -25,6 +27,7 @@ export class ContactFormComponent {
 
   readonly sent = this.contact.sent;
   readonly submitted = signal(false);
+  readonly privacyHref = FOOTER_PRIVACY_HREF;
 
   readonly form = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.minLength(2)]],
@@ -33,6 +36,7 @@ export class ContactFormComponent {
       [Validators.required, Validators.pattern(/^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/)],
     ],
     message: [''],
+    consent: [false, [Validators.requiredTrue]],
   });
 
   get nameInvalid(): boolean {
@@ -42,6 +46,11 @@ export class ContactFormComponent {
 
   get phoneInvalid(): boolean {
     const c = this.form.controls.phone;
+    return c.invalid && (c.touched || this.submitted());
+  }
+
+  get consentInvalid(): boolean {
+    const c = this.form.controls.consent;
     return c.invalid && (c.touched || this.submitted());
   }
 

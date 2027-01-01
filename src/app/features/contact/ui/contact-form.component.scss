@@ -57,6 +57,39 @@
   color: #b4553f;
 }
 
+.contact-form__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  cursor: pointer;
+}
+
+.contact-form__checkbox {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 0.15rem 0 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.contact-form__consent-text {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.contact-form__consent-link {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.2s var(--ease);
+}
+
+.contact-form__consent-link:hover {
+  color: var(--color-accent-hover);
+}
+
 .contact-form__submit {
   align-self: flex-start;
   min-height: 44px;

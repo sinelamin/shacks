@@ -6,7 +6,7 @@
   </div>
 } @else {
   <form class="contact-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
-    <h3 class="contact-form__title">Но лучше оставьте свои контакты для связи</h3>
+    <h3 class="contact-form__title">Либо оставьте свои контакты для связи</h3>
 
     <div class="contact-form__field">
       <label class="contact-form__label" for="cf-name">Имя</label>
@@ -54,6 +54,31 @@
         rows="3"
         placeholder="Бытовка 6×3, хозблок, отделка бани…"
       ></textarea>
+    </div>
+
+    <div class="contact-form__field">
+      <label class="contact-form__consent" for="cf-consent">
+        <input
+          id="cf-consent"
+          class="contact-form__checkbox"
+          type="checkbox"
+          formControlName="consent"
+          [attr.aria-invalid]="consentInvalid"
+        />
+        <span class="contact-form__consent-text">
+          Согласен с
+          <a
+            class="contact-form__consent-link"
+            [routerLink]="privacyHref"
+            target="_blank"
+            rel="noopener noreferrer"
+            >политикой конфиденциальности</a
+          >
+        </span>
+      </label>
+      @if (consentInvalid) {
+        <span class="contact-form__error">Поставьте галочку согласия</span>
+      }
     </div>
 
     <button class="contact-form__submit" type="submit">Отправить</button>

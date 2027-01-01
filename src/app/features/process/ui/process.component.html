@@ -1,7 +1,7 @@
 <section class="process section" id="process">
   <div class="container">
     <h2 class="section__title">{{ title() }}</h2>
-    <ol class="process__list">
+    <ul class="process__list">
       @for (step of steps(); track step.title; let i = $index) {
         <li class="process__step">
           <span class="process__num" aria-hidden="true">{{ i + 1 }}</span>
@@ -9,6 +9,6 @@
           <p class="process__step-desc">{{ step.description }}</p>
         </li>
       }
-    </ol>
+    </ul>
   </div>
 </section>

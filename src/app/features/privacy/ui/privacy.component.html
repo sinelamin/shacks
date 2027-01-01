@@ -1,0 +1,33 @@
+<section class="privacy section">
+  <div class="container privacy__inner">
+    <a class="privacy__back small" href="/">← На главную</a>
+
+    <h1 class="privacy__title">{{ title }}</h1>
+
+    @for (section of sections; track section.title) {
+      <div class="privacy__section">
+        <h2 class="privacy__section-title">{{ section.title }}</h2>
+
+        @for (paragraph of section.paragraphs; track paragraph) {
+          <p class="privacy__text">{{ paragraph }}</p>
+        }
+
+        @if (section.list) {
+          <ul class="privacy__list">
+            @for (item of section.list; track item) {
+              <li class="privacy__list-item">{{ item }}</li>
+            }
+          </ul>
+        }
+
+        @if (section.note) {
+          <p class="privacy__text">{{ section.note }}</p>
+        }
+      </div>
+    }
+
+    <p class="privacy__meta small muted">
+      Оператор: {{ operator }}, ИНН {{ inn }}. Дата обновления: {{ updated }}.
+    </p>
+  </div>
+</section>
